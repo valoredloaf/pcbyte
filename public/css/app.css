@@ -1,0 +1,206 @@
+:root {
+    --brand: #5048f0;
+    --brand-light: #6f69f4;
+    --ink: #1c2070;
+    --text: #232536;
+    --muted: #6b7088;
+    --line: #e3e5ee;
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --hero-from: #eaf2ff;
+    --hero-to: #c6dfff;
+    --radius: 16px;
+    --shadow: 0 3px 8px rgba(30, 32, 112, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Navigation ---------- */
+.nav {
+    background: var(--brand);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.brand { font-weight: 700; letter-spacing: 0.3px; font-size: 16px; }
+.nav-links { display: flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 18px; }
+.nav-links a { padding: 6px 18px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+.nav-links a:hover { background: rgba(255, 255, 255, 0.14); }
+.nav-links a.active { background: var(--brand-light); }
+
+.avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #e5e6ee; display: grid; place-items: center; overflow: hidden;
+}
+.avatar svg { width: 24px; height: 24px; fill: #8a8d99; }
+
+/* ---------- Layout helpers ---------- */
+.container { max-width: 1040px; margin: 0 auto; padding: 36px 24px 64px; }
+.container.narrow { max-width: 760px; }
+
+.section-title { margin: 0; font-size: 20px; font-weight: 600; color: var(--ink); }
+.hint { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--brand); }
+
+.panel {
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+}
+
+.btn {
+    display: block;
+    margin: 20px auto 0;
+    background: var(--brand);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 0;
+    width: 100%;
+    max-width: 260px;
+    font: 500 15px 'Poppins', sans-serif;
+    cursor: pointer;
+}
+.btn:hover { background: var(--brand-light); }
+
+.flash {
+    background: #e8f7ee; color: #17603a; border: 1px solid #b9e3c9;
+    border-radius: 10px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px;
+}
+
+/* ---------- Home ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    padding: 56px 80px; min-height: 340px;
+}
+.hero-text { max-width: 460px; }
+.tagline { margin: 0 0 6px; font-size: 13px; font-style: italic; color: var(--ink); }
+.hero h1 { margin: 0; font-size: 54px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.sub { margin: 6px 0 0; font-size: 16px; color: var(--ink); }
+.hero-image { flex: 1; display: flex; justify-content: flex-end; }
+.hero-image img { max-width: 100%; max-height: 300px; object-fit: contain; }
+.img-placeholder {
+    width: 100%; max-width: 420px; height: 240px; border: 2px dashed rgba(28, 32, 112, 0.35);
+    border-radius: var(--radius); display: grid; place-items: center;
+    color: rgba(28, 32, 112, 0.6); font-size: 14px;
+}
+
+.products { padding-top: 40px; }
+.carousel { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.track {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px 4px 14px; flex: 1; scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.product-card {
+    flex: 0 0 calc((100% - 60px) / 4); min-width: 190px; scroll-snap-align: start;
+    background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 14px;
+}
+.product-img { aspect-ratio: 1 / 1; background: #f1f2f7; border-radius: 8px; }
+.product-card h3 { margin: 12px 0 0; font-size: 15px; font-weight: 600; }
+.price { margin: 2px 0 0; color: var(--brand); font-weight: 600; font-size: 14px; }
+
+.arrow {
+    border: 0; background: none; color: var(--brand); font-size: 22px; cursor: pointer; padding: 8px;
+}
+.arrow:hover { color: var(--brand-light); }
+
+/* ---------- Services ---------- */
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+.tiers { padding: 8px 24px; }
+.tier { display: block; cursor: pointer; }
+.tier + .tier .tier-body { border-top: 1px solid var(--line); }
+.tier input { position: absolute; opacity: 0; pointer-events: none; }
+.tier-body { display: block; padding: 16px 4px; border-radius: 8px; }
+.tier-body strong { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.tier-body small { font-size: 12px; font-weight: 600; color: var(--brand); }
+.tier input:checked + .tier-body { background: #eeedff; }
+.tier input:focus-visible + .tier-body { outline: 2px solid var(--brand); }
+
+.form-panel label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin: 12px 0 4px; }
+.form-panel label:first-child { margin-top: 0; }
+.form-panel input, .form-panel select, .form-panel textarea {
+    width: 100%; border: 1px solid #c9ccd8; border-radius: 6px; padding: 8px 10px;
+    font: 400 14px 'Poppins', sans-serif; background: #fff;
+}
+.form-panel textarea { resize: vertical; }
+.form-panel input:focus, .form-panel select:focus, .form-panel textarea:focus {
+    outline: 2px solid var(--brand-light); border-color: transparent;
+}
+
+/* ---------- History ---------- */
+.history-head { margin-bottom: 14px; }
+.select-title select {
+    appearance: none; -webkit-appearance: none; border: 0; background: none; cursor: pointer;
+    font: 600 20px 'Poppins', sans-serif; color: var(--ink); padding: 4px 22px 4px 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5z' fill='%231c2070'/></svg>");
+    background-repeat: no-repeat; background-position: right center;
+}
+.history-list { padding: 8px 28px; min-height: 360px; }
+.history-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.history-row strong { display: block; font-size: 16px; font-weight: 600; color: var(--ink); }
+.history-row .date { font-size: 12px; font-weight: 600; color: var(--brand); }
+.history-row a { font-size: 13px; color: var(--brand); }
+.history-row a:hover { text-decoration: underline; }
+
+/* ---------- Dashboard ---------- */
+.dash { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 58px); }
+.dash-side { background: #dedfe3; padding: 28px 20px; }
+.dash-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; margin: 0 auto 14px;
+}
+.dash-avatar svg { width: 50px; height: 50px; fill: #8a8d99; }
+.dash-label { text-align: center; color: #7b7e8b; font-size: 14px; margin: 0 0 18px; }
+.dash-menu { display: flex; flex-direction: column; gap: 4px; }
+.dash-menu a { padding: 10px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.dash-menu a:hover { background: rgba(255, 255, 255, 0.7); }
+
+.dash-main { padding: 32px 48px 64px; display: flex; flex-direction: column; gap: 36px; }
+.dash-main .section-title { margin-bottom: 12px; }
+.table-wrap { padding: 8px 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+td.empty { text-align: center; color: var(--muted); padding: 28px 8px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    .nav { padding: 10px 16px; }
+    .nav-links a { padding: 6px 10px; }
+    .hero { flex-direction: column; align-items: flex-start; padding: 36px 24px; }
+    .hero h1 { font-size: 40px; }
+    .hero-image { justify-content: center; width: 100%; }
+    .services-grid { grid-template-columns: 1fr; gap: 32px; }
+    .dash { grid-template-columns: 1fr; }
+    .dash-side { display: flex; align-items: center; gap: 14px; padding: 14px 16px; flex-wrap: wrap; }
+    .dash-avatar { margin: 0; width: 48px; height: 48px; }
+    .dash-avatar svg { width: 34px; height: 34px; }
+    .dash-label { display: none; }
+    .dash-menu { flex-direction: row; flex-wrap: wrap; }
+    .dash-main { padding: 24px 16px 48px; }
+    .product-card { flex-basis: 70%; }
+}
