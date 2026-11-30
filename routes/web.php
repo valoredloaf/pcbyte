@@ -1,18 +1,12 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
-// UI only for now. Replace the closures with controllers when the database is ready.
-
-Route::view('/', 'home')->name('home');
-Route::view('/services', 'services')->name('services');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/services', [ServiceController::class, 'index'])->name('services');
 Route::view('/history', 'history')->name('history');
 Route::view('/dashboard', 'dashboard')->name('dashboard');
-
-Route::post('/services/install', function () {
-    return back()->with('status', 'Tier selected. Installation request saved (demo).');
-})->name('services.install');
-
-Route::post('/services/request', function () {
-    return back()->with('status', 'Request submitted (demo).');
-})->name('services.request');
+Route::post('/services/install', [ServiceController::class, 'install'])->name('services.install');
+Route::post('/services/request', [ServiceController::class, 'store'])->name('services.request');

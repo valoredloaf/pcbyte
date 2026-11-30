@@ -10,13 +10,8 @@
             <h1>Stay Connected</h1>
             <p class="sub">From devices to home service and PisoWiFi billing</p>
         </div>
-        {{-- Put your hero photo at public/images/hero.png --}}
         <div class="hero-image">
-            @if (file_exists(public_path('images/hero.png')))
-                <img src="{{ asset('images/hero.png') }}" alt="PCByte products">
-            @else
-                <div class="img-placeholder">Add public/images/hero.png</div>
-            @endif
+            <img src="{{ asset('images/hero.png') }}" alt="PCByte monitor, printer, inks and PisoWiFi unit" style="display:block;width:100%;max-width:400px;height:auto;">
         </div>
     </section>
 
@@ -28,27 +23,15 @@
             <button class="arrow" type="button" data-dir="-1" aria-label="Previous products">&#9664;</button>
 
             <div class="track" id="product-track">
-                {{-- Replace these four with a @foreach over listed products later --}}
-                <article class="product-card">
-                    <div class="product-img"></div>
-                    <h3>Product name</h3>
-                    <p class="price">&#8369; 0.00</p>
-                </article>
-                <article class="product-card">
-                    <div class="product-img"></div>
-                    <h3>Product name</h3>
-                    <p class="price">&#8369; 0.00</p>
-                </article>
-                <article class="product-card">
-                    <div class="product-img"></div>
-                    <h3>Product name</h3>
-                    <p class="price">&#8369; 0.00</p>
-                </article>
-                <article class="product-card">
-                    <div class="product-img"></div>
-                    <h3>Product name</h3>
-                    <p class="price">&#8369; 0.00</p>
-                </article>
+                @forelse ($products as $product)
+                    <article class="product-card">
+                        <div class="product-img"></div>
+                        <h3>{{ $product->productName }}</h3>
+                        <p class="price">&#8369; {{ number_format($product->sellingPrice, 2) }}</p>
+                    </article>
+                @empty
+                    <p>No products yet.</p>
+                @endforelse
             </div>
 
             <button class="arrow" type="button" data-dir="1" aria-label="Next products">&#9654;</button>

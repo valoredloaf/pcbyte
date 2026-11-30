@@ -6,17 +6,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        // Second connection: same MySQL login, different database.
+        config(['database.connections.mock_products' => array_merge(
+            config('database.connections.mysql'),
+            ['database' => 'pcbyte_products-web']
+        )]);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //
