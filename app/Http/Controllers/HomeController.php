@@ -8,8 +8,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $products = Product::orderByDesc('productID')->take(12)->get();
+        $products = Product::all();
 
-        return view('home', ['products' => $products]);
+        return view('home', compact('products'));
     }
 }

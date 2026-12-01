@@ -9,19 +9,22 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <header class="nav">
-        <a class="brand" href="{{ route('home') }}">PCByte</a>
+    @auth
+        <header class="nav">
+            <a class="brand" href="{{ route('home') }}">PCByte</a>
 
-        <nav class="nav-links" aria-label="Main">
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-            <a href="{{ route('services') }}" class="{{ request()->routeIs('services') ? 'active' : '' }}">Services</a>
-            <a href="{{ route('history') }}" class="{{ request()->routeIs('history') ? 'active' : '' }}">History</a>
-        </nav>
+            <nav class="nav-links" aria-label="Main">
+                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
+                <a href="{{ route('services') }}" class="{{ request()->routeIs('services') ? 'active' : '' }}">Services</a>
+                <a href="{{ route('history') }}" class="{{ request()->routeIs('history') ? 'active' : '' }}">History</a>
+            </nav>
 
-        <a class="avatar" href="{{ route('dashboard') }}" aria-label="My dashboard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z"/></svg>
-        </a>
-    </header>
+            <form class="nav-logout" method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit">Log out</button>
+            </form>
+        </header>
+    @endauth
 
     <main>
         @yield('content')
