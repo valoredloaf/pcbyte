@@ -22,17 +22,18 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            $user = $request->user();
 
-            if ($request->user()->role === 'admin') {
+            if ($user->role === 'admin') {
                 return redirect()->route('admin.dashboard');
+            }
+
+            if ($user->role === 'technician') {
+                return redirect()->route('technician.jobs');
             }
 
             return redirect()->intended(route('home'));
         }
-
-        if ($request->user()->role === 'technician') {
-                return redirect()->route('technician.jobs');
-            }
 
         return back()->withErrors(['email' => 'Incorrect email or password.'])->onlyInput('email');
     }
