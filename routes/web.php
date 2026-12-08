@@ -10,6 +10,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TechnicianJobController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\EnsureUserIsTechnician;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -74,4 +75,12 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('ad
 
     Route::get('/reports', [Admin\ReportController::class, 'index'])->name('reports');
     Route::get('/reports/export', [Admin\ReportController::class, 'export'])->name('reports.export');
+});
+
+// Called once a day by a free web-cron service (cron-job.org). Needs CRON_TOKEN in .env.
+Route::get('/cron/{token}', function (string $token) {
+    abort_unless(env('CRON_TOKEN') && hash_equals(env('CRON_TOKEN'), $token), 404);
+    Artisan::call('bills:mark-overdue');
+    Artisan::call('bills:generate');
+    return 'ok';
 });
