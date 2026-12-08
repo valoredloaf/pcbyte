@@ -17,6 +17,8 @@
 
     {{-- Products carousel --}}
     <section class="container products">
+        @include('partials.flash')
+
         <h2 class="section-title">Our Products</h2>
 
         <div class="carousel">
@@ -28,6 +30,10 @@
                         <div class="product-img"></div>
                         <h3>{{ $product->productName }}</h3>
                         <p class="price">&#8369; {{ number_format($product->sellingPrice, 2) }}</p>
+                        <form class="add-cart" method="POST" action="{{ route('cart.add', $product->productID) }}">
+                            @csrf
+                            <button class="btn-sm" type="submit">Add to cart</button>
+                        </form>
                     </article>
                 @empty
                     <p>No products yet.</p>
