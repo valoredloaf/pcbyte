@@ -5,39 +5,34 @@
 @section('content')
     <div class="container narrow">
         <div class="history-head">
-            <label class="select-title">
-                <select aria-label="Filter history" onchange="/* filter later */">
-                    <option>History</option>
-                    <option>Orders</option>
-                    <option>Repairs</option>
-                    <option>Billings</option>
-                </select>
-            </label>
+            <form method="GET" action="{{ route('history') }}">
+                <label class="select-title">
+                    <select name="type" aria-label="Filter history" onchange="this.form.submit()">
+                        <option value="all" @selected($filter === 'all')>History</option>
+                        <option value="orders" @selected($filter === 'orders')>Orders</option>
+                        <option value="repairs" @selected($filter === 'repairs')>Repairs and services</option>
+                        <option value="billings" @selected($filter === 'billings')>Billings</option>
+                    </select>
+                </label>
+            </form>
         </div>
 
         <div class="panel history-list">
-            {{-- Sample rows. Replace with a @foreach over the customer's records. --}}
-            <div class="history-row">
-                <div>
-                    <strong>Piso Wifi Repair</strong>
-                    <span class="date">Date: XX/XX/XXXX</span>
+            @forelse ($rows as $r)
+                <div class="history-row">
+                    <div>
+                        <strong>{{ $r['title'] }}</strong>
+                        <span class="date">{{ $r['date']->format('M d, Y') }}</span>
+                        <span class="detail">{{ $r['detail'] }}</span>
+                    </div>
+                    <div class="right">
+                        @if ($r['amount'])<div>&#8369; {{ number_format($r['amount'], 2) }}</div>@endif
+                        <span class="badge badge-{{ $r['status'] }}">{{ \Illuminate\Support\Str::headline($r['status']) }}</span>
+                    </div>
                 </div>
-                <a href="#">View Details</a>
-            </div>
-            <div class="history-row">
-                <div>
-                    <strong>Order #0001</strong>
-                    <span class="date">Date: XX/XX/XXXX</span>
-                </div>
-                <a href="#">View Details</a>
-            </div>
-            <div class="history-row">
-                <div>
-                    <strong>Monthly Internet Bill</strong>
-                    <span class="date">Date: XX/XX/XXXX</span>
-                </div>
-                <a href="#">View Details</a>
-            </div>
+            @empty
+                <div class="history-row"><span>Nothing here yet.</span></div>
+            @endforelse
         </div>
     </div>
 @endsection

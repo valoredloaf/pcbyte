@@ -11,7 +11,7 @@ class AppServiceProvider extends ServiceProvider
         // Second connection: same MySQL login, different database.
         config(['database.connections.mock_products' => array_merge(
             config('database.connections.mysql'),
-            ['database' => 'pcbyte_products-web']
+            ['database' => env('PRODUCTS_DB_DATABASE', 'pcbyte_products-web')]
         )]);
     }
 

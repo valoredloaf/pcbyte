@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'gcash' => [
+        'number' => env('GCASH_NUMBER'),
+    ],
+
 ];

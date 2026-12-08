@@ -7,10 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    
 </head>
 <body class="admin-body">
     @php
-        $links = [
+        $isTech = auth()->user()->role === 'technician';
+        $links = $isTech ? ['technician.jobs' => 'My jobs'] : [
             'admin.dashboard'   => 'Dashboard',
             'admin.products'    => 'Products',
             'admin.orders'      => 'Orders',
@@ -32,7 +34,7 @@
         </header>
 
         <aside class="admin-sidebar" id="admin-sidebar">
-            <a class="admin-brand" href="{{ route('admin.dashboard') }}">PCByte <small>Admin</small></a>
+            <a class="admin-brand" href="{{ $isTech ? route('technician.jobs') : route('admin.dashboard') }}">
 
             <nav class="admin-nav" aria-label="Admin">
                 @foreach ($links as $routeName => $label)
@@ -42,7 +44,7 @@
 
             <div class="admin-user">
                 <div class="admin-user-name">{{ auth()->user()->name }}</div>
-                <div class="admin-user-role">Administrator</div>
+                {{ $isTech ? 'Technician' : 'Administrator' }}
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="logout" type="submit">Log out</button>

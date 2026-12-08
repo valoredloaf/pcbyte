@@ -30,6 +30,10 @@ class AuthController extends Controller
             return redirect()->intended(route('home'));
         }
 
+        if ($request->user()->role === 'technician') {
+                return redirect()->route('technician.jobs');
+            }
+
         return back()->withErrors(['email' => 'Incorrect email or password.'])->onlyInput('email');
     }
 
